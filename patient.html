@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Record</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">PDIS</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="questionnaire.html">Add Patient</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="container">
+    <section class="card patient-header">
+        <img src="" id="patientAvatar" alt="Patient Photo" class="patient-photo-large">
+        <div class="patient-name-role">
+            <h2 id="patientFullname">Patient Name</h2>
+            <span id="patientRole">Role</span>
+        </div>
+    </section>
+    
+    <section class="patient-details-grid">
+        <div class="patient-section">
+            <h3>Personal Info</h3>
+            <div class="patient-info">
+                <p><strong>DOB:</strong> <span id="patientDob"></span> (<span id="patientAge"></span> yrs)</p>
+                <p><strong>Pronouns:</strong> <span id="patientPronouns"></span></p>
+                <p><strong>Gender:</strong> <span id="patientGender"></span></p>
+                <p><strong>Address:</strong> <span id="patientAddress"></span>, <span id="patientCity"></span>, <span id="patientState"></span> <span id="patientZip"></span></p>
+                <p><strong>Email:</strong> <span id="patientEmail"></span></p>
+                <p><strong>Phone:</strong> <span id="patientPhone"></span></p>
+            </div>
+        </div>
+        
+        <div class="patient-section">
+            <h3>Lifestyle & Social History</h3>
+            <div class="patient-info">
+                <p><strong>Exercise:</strong> <span id="patientExercise"></span></p>
+                <p><strong>Diet:</strong> <span id="patientDiet"></span></p>
+                <p><strong>Sleep:</strong> <span id="patientSleep"></span></p>
+                <p><strong>Smoke:</strong> <span id="patientSmoke"></span></p>
+                <p><strong>Alcohol:</strong> <span id="patientAlcohol"></span></p>
+                <p><strong>Recreational:</strong> <span id="patientRecreational"></span></p>
+                <p><strong>Occupation:</strong> <span id="patientOccupation"></span></p>
+                <p><strong>Health Barriers:</strong> <span id="patientHealthBarriers"></span></p>
+                <p><strong>Health Barriers Description:</strong> <span id="patientHealthBarriersDesc"></span></p>
+            </div>
+        </div>
+        
+        <div class="patient-section">
+            <h3>Medical History</h3>
+            <div class="patient-info">
+                <p><strong>Conditions:</strong> <span id="patientConditions"></span></p>
+                <p><strong>Medications:</strong> <span id="patientMedications"></span></p>
+                <p><strong>Allergies:</strong> <span id="patientAllergies"></span></p>
+                <p><strong>Surgeries/Hospitalizations:</strong> <span id="patientSurgeries"></span></p>
+            </div>
+        </div>
+        
+        <div class="patient-section">
+            <h3>Emergency & Insurance</h3>
+            <div class="patient-info">
+                <p><strong>Emergency Contact:</strong> <span id="patientEmergencyName"></span> (<span id="patientRelationship"></span>)</p>
+                <p><strong>Emergency Phone:</strong> <span id="patientEmergencyPhone"></span></p>
+                <p><strong>Preferred Contact Method:</strong> <span id="patientPreferredContact"></span></p>
+                <p><strong>Provider:</strong> <span id="patientProvider"></span></p>
+                <p><strong>Policy Number:</strong> <span id="patientPolicyNumber"></span></p>
+                <p><strong>Group Number:</strong> <span id="patientGroupNumber"></span></p>
+                <p><strong>Policyholder:</strong> <span id="patientPolicyholderName"></span></p>
+            </div>
+        </div>
+    </section>
+    
+    <a href="index.html" class="back-btn">← Back to Patients</a>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const id = urlParams.get("id");
+
+  const patients = JSON.parse(localStorage.getItem("patients")) || [];
+  if (!patients.length) return;
+  
+  const patient = id !== null && patients[id] ? patients[id] : patients[patients.length - 1];
+  
+  let age = "N/A";
+  if (patient.dob && patient.dob !== "N/A") {
+    const dobDate = new Date(patient.dob);
+    const diff = new Date() - dobDate;
+    age = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+  }
+
+  document.getElementById("patientAvatar").src = patient.photo || "avatar.png";
+  document.getElementById("patientFullname").textContent = patient.fullname;
+  document.getElementById("patientRole").textContent = patient.role;
+  document.getElementById("patientDob").textContent = patient.dob || "N/A";
+  document.getElementById("patientAge").textContent = age;
+  document.getElementById("patientPronouns").textContent = patient.pronouns;
+  document.getElementById("patientGender").textContent = patient.gender;
+  document.getElementById("patientAddress").textContent = patient.address;
+  document.getElementById("patientCity").textContent = patient.city;
+  document.getElementById("patientState").textContent = patient.state;
+  document.getElementById("patientZip").textContent = patient.zip;
+  document.getElementById("patientEmail").textContent = patient.email;
+  document.getElementById("patientPhone").textContent = patient.phone;
+  document.getElementById("patientExercise").textContent = patient.exercise;
+  document.getElementById("patientDiet").textContent = patient.diet;
+  document.getElementById("patientSleep").textContent = patient.sleep;
+  document.getElementById("patientSmoke").textContent = patient.smoke;
+  document.getElementById("patientAlcohol").textContent = patient.alcohol;
+  document.getElementById("patientRecreational").textContent = patient.recreational;
+  document.getElementById("patientOccupation").textContent = patient.occupation;
+  document.getElementById("patientHealthBarriers").textContent = patient.healthBarriers;
+  document.getElementById("patientHealthBarriersDesc").textContent = patient.healthBarriersDesc;
+  document.getElementById("patientConditions").textContent = Array.isArray(patient.conditions) ? patient.conditions.join(", ") : patient.conditions;
+  document.getElementById("patientMedications").textContent = patient.medications;
+  document.getElementById("patientAllergies").textContent = patient.allergies;
+  document.getElementById("patientSurgeries").textContent = patient.surgeries;
+  document.getElementById("patientEmergencyName").textContent = patient.emergencyName;
+  document.getElementById("patientRelationship").textContent = patient.relationship;
+  document.getElementById("patientPreferredContact").textContent = patient.preferredContact;
+  document.getElementById("patientEmergencyPhone").textContent = patient.emergencyPhone;
+  document.getElementById("patientProvider").textContent = patient.provider;
+  document.getElementById("patientPolicyNumber").textContent = patient.policyNumber;
+  document.getElementById("patientGroupNumber").textContent = patient.groupNumber;
+  document.getElementById("patientPolicyholderName").textContent = patient.policyholderName;
+});
+</script>
+
+</body>
+</html>

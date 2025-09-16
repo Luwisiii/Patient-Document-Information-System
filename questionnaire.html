@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Questionnaire</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="questionnaire">
+
+  <header class="navbar">
+    <div class="logo">PDIS</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#" class="active">Form</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card form-card">
+      <div class="progressbar">
+        <div class="progress-step active" data-step="1"><span>Personal</span></div>
+        <div class="progress-step" data-step="2"><span>Lifestyle</span></div>
+        <div class="progress-step" data-step="3"><span>Medical</span></div>
+        <div class="progress-step" data-step="4"><span>Emergency</span></div>
+      </div>
+
+      <form id="questionnaireForm">
+        <div class="section active floating-section">
+          <h2>Patient Information</h2>
+          <div class="grid-2">
+            <div class="floating-input">
+              <input type="text" id="fullname" name="fullname" placeholder=" " required>
+              <label for="fullname">Full Name</label>
+            </div>
+            <div class="floating-input">
+              <input type="date" id="dob" name="dob" placeholder=" " required>
+              <label for="dob">DOB</label>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="floating-input">
+              <select id="gender" name="gender" required>
+                <option value="">-- Select --</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+              <label for="gender">Gender</label>
+            </div>
+            <div class="floating-input">
+              <select id="pronouns" name="pronouns">
+                <option value="">-- Select --</option>
+                <option>He/Him</option>
+                <option>She/Her</option>
+                <option>They/Them</option>
+                <option>Other</option>
+              </select>
+              <label for="pronouns">Preferred Pronouns</label>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="floating-input">
+              <input type="text" id="address" name="address" placeholder=" ">
+              <label for="address">Address</label>
+            </div>
+            <div class="floating-input">
+              <input type="text" id="city" name="city" placeholder=" ">
+              <label for="city">City</label>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="floating-input">
+              <input type="text" id="state" name="state" placeholder=" ">
+              <label for="state">State</label>
+            </div>
+            <div class="floating-input">
+              <input type="text" id="zip" name="zip" placeholder=" ">
+              <label for="zip">Zip</label>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="floating-input">
+              <input type="email" id="email" name="email" placeholder=" ">
+              <label for="email">Email</label>
+            </div>
+            <div class="floating-input">
+              <input type="tel" id="phone" name="phone" placeholder=" ">
+              <label for="phone">Phone</label>
+            </div>
+          </div>
+
+          <div class="buttons">
+            <span></span>
+            <button type="button" class="btn-next">Next</button>
+          </div>
+        </div>
+        
+        <div class="section floating-section">
+          <h2>Lifestyle & Social History</h2>
+          <div class="grid-2">
+            <div class="floating-input">
+              <select id="exercise" name="exercise">
+                <option value="">-- Select --</option>
+                <option>Daily</option>
+                <option>Few times a week</option>
+                <option>Rarely</option>
+                <option>Never</option>
+              </select>
+              <label for="exercise">Exercise Frequency</label>
+            </div>
+            <div class="floating-input">
+              <select id="diet" name="diet">
+                <option value="">-- Select --</option>
+                <option>Healthy</option>
+                <option>Moderate</option>
+                <option>Unhealthy</option>
+              </select>
+              <label for="diet">Diet Type</label>
+            </div>
+          </div>
+
+          <div class="floating-input">
+            <input type="number" id="sleep" name="sleep" placeholder=" " min="0" max="24">
+            <label for="sleep">Average Sleep (hours)</label>
+          </div>
+
+          <div class="grid-2">
+            <div class="floating-input">
+              <select id="smoke" name="smoke">
+                <option value="">-- Select --</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>Former Smoker</option>
+              </select>
+              <label for="smoke">Smoke/Tobacco?</label>
+            </div>
+            <div class="floating-input">
+              <select id="alcohol" name="alcohol">
+                <option value="">-- Select --</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>Occasionally</option>
+              </select>
+              <label for="alcohol">Consume Alcohol?</label>
+            </div>
+          </div>
+
+          <div class="floating-input">
+            <select id="recreational" name="recreational">
+              <option value="">-- Select --</option>
+              <option>Yes</option>
+              <option>No</option>
+            </select>
+            <label for="recreational">Use Recreational Drugs?</label>
+          </div>
+
+          <div class="floating-input">
+            <input type="text" id="occupation" name="occupation" placeholder=" ">
+            <label for="occupation">Occupation</label>
+          </div>
+
+          <div class="floating-input">
+            <select id="healthBarriers" name="healthBarriers">
+              <option value="">-- Select --</option>
+              <option>Yes</option>
+              <option>No</option>
+            </select>
+            <label for="healthBarriers">Healthcare/Transport/Finance Barriers?</label>
+          </div>
+
+          <div class="floating-input">
+            <textarea id="healthBarriersDesc" name="healthBarriersDesc" placeholder=" "></textarea>
+            <label for="healthBarriersDesc">If yes, describe:</label>
+          </div>
+
+          <div class="buttons">
+            <button type="button" class="btn-prev">Previous</button>
+            <button type="button" class="btn-next">Next</button>
+          </div>
+        </div>
+        
+        <div class="section floating-section">
+          <h2>Medical History</h2>
+          <label>Existing Conditions</label>
+          <div class="options">
+            <label><input type="checkbox" name="conditionsList" value="Diabetes"> Diabetes</label>
+            <label><input type="checkbox" name="conditionsList" value="Hypertension"> Hypertension</label>
+            <label><input type="checkbox" name="conditionsList" value="Heart Disease"> Heart Disease</label>
+            <label><input type="checkbox" name="conditionsList" value="Asthma"> Asthma</label>
+            <label><input type="checkbox" name="conditionsList" value="Cancer"> Cancer</label>
+            <label><input type="checkbox" name="conditionsList" value="Stroke"> Stroke</label>
+            <label><input type="checkbox" name="conditionsList" value="Other"> Other</label>
+          </div>
+
+          <div class="floating-input">
+            <textarea id="medications" name="medications" placeholder=" "></textarea>
+            <label for="medications">Current Medications</label>
+          </div>
+
+          <div class="floating-input">
+            <textarea id="allergies" name="allergies" placeholder=" "></textarea>
+            <label for="allergies">Allergies</label>
+          </div>
+
+          <div class="floating-input">
+            <textarea id="surgeries" name="surgeries" placeholder=" "></textarea>
+            <label for="surgeries">Surgeries/Hospitalizations</label>
+          </div>
+
+          <div class="buttons">
+            <button type="button" class="btn-prev">Previous</button>
+            <button type="button" class="btn-next">Next</button>
+          </div>
+        </div>
+        
+        <div class="section floating-section">
+          <h2>Emergency & Insurance</h2>
+          <div class="grid-2">
+            <div class="floating-input">
+              <input type="text" id="emergencyName" name="emergencyName" placeholder=" " required>
+              <label for="emergencyName">Emergency Contact Name</label>
+            </div>
+            <div class="floating-input">
+              <input type="tel" id="emergencyPhone" name="emergencyPhone" placeholder=" " required>
+              <label for="emergencyPhone">Phone Number</label>
+            </div>
+          </div>
+
+          <div class="floating-input">
+            <input type="text" id="relationship" name="relationship" placeholder=" ">
+            <label for="relationship">Relationship to Patient</label>
+          </div>
+
+          <div class="floating-input">
+            <select id="preferredContact" name="preferredContact">
+              <option value="">-- Select --</option>
+              <option>Phone</option>
+              <option>Email</option>
+              <option>Text</option>
+            </select>
+            <label for="preferredContact">Preferred Contact Method</label>
+          </div>
+
+          <h3>Insurance Information</h3>
+          <div class="grid-2">
+            <div class="floating-input">
+              <input type="text" id="provider" name="provider" placeholder=" ">
+              <label for="provider">Provider</label>
+            </div>
+            <div class="floating-input">
+              <input type="text" id="policyNumber" name="policyNumber" placeholder=" ">
+              <label for="policyNumber">Policy Number</label>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="floating-input">
+              <input type="text" id="groupNumber" name="groupNumber" placeholder=" ">
+              <label for="groupNumber">Group Number</label>
+            </div>
+            <div class="floating-input">
+              <input type="text" id="policyholderName" name="policyholderName" placeholder=" ">
+              <label for="policyholderName">Policyholder Name</label>
+            </div>
+          </div>
+
+          <div class="consent">
+            <label>
+              <input type="checkbox" id="consent" name="consent" required>
+              I confirm that the information provided is accurate to the best of my knowledge.
+            </label>
+          </div>
+
+          <div class="buttons">
+            <button type="button" class="btn-prev">Previous</button>
+            <button type="submit" class="btn-next">Submit</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Patient Document Information System</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
